@@ -1,0 +1,1028 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>PIANO LEGENDS</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;700;800&display=swap');
+
+:root {
+  --accent:#a78bfa;
+  --bg:#090914;
+  --panel:#151528;
+  --white:#fff;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:var(--bg);
+  color:white;
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  user-select:none;
+}
+
+button {font:inherit;cursor:pointer}
+
+.app {
+  width:100%;
+  max-width:500px;
+  min-height:100vh;
+  margin:auto;
+  padding:20px 16px 30px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%,#28204b 0%,transparent 55%),
+    #090914;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:35px;
+}
+
+.logo {
+  font-family:Orbitron,sans-serif;
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.logo span {color:var(--accent)}
+
+.icon-btn {
+  background:#ffffff12;
+  border:1px solid #ffffff20;
+  color:white;
+  width:43px;
+  height:43px;
+  border-radius:14px;
+  font-size:19px;
+}
+
+.hero {
+  text-align:center;
+  margin:35px 0 30px;
+}
+
+.hero h1 {
+  font-family:Orbitron,sans-serif;
+  font-size:39px;
+  line-height:1.2;
+  letter-spacing:2px;
+}
+
+.hero h1 span {color:var(--accent)}
+
+.hero p {
+  color:#a6a4bc;
+  font-size:13px;
+  margin-top:12px;
+  letter-spacing:2px;
+}
+
+.piano-art {
+  display:flex;
+  justify-content:center;
+  gap:5px;
+  height:95px;
+  margin:30px auto;
+}
+
+.piano-art div {
+  width:38px;
+  height:85px;
+  border-radius:0 0 8px 8px;
+  background:linear-gradient(white,#c8c8d8);
+  box-shadow:0 5px 20px #a78bfa35;
+}
+
+.piano-art div:nth-child(2),
+.piano-art div:nth-child(4),
+.piano-art div:nth-child(5) {
+  background:linear-gradient(#a78bfa,#6041b4);
+  height:65px;
+}
+
+.section-title {
+  font-size:12px;
+  color:#a5a2bc;
+  letter-spacing:2px;
+  margin:23px 0 12px;
+  font-weight:800;
+}
+
+.modes {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+}
+
+.mode {
+  text-align:left;
+  background:linear-gradient(145deg,#211e3c,#141426);
+  border:1px solid #ffffff16;
+  padding:17px;
+  border-radius:17px;
+  color:white;
+  transition:.2s;
+}
+
+.mode.selected {
+  border:1px solid var(--accent);
+  box-shadow:0 0 20px #a78bfa25;
+}
+
+.mode .emoji {font-size:25px}
+.mode h3 {font-size:15px;margin:10px 0 5px}
+.mode p {font-size:11px;color:#a6a4bc}
+
+.main-btn {
+  width:100%;
+  border:0;
+  padding:17px;
+  margin-top:24px;
+  border-radius:15px;
+  background:linear-gradient(100deg,#8158ed,#b17cff);
+  color:white;
+  font-weight:900;
+  font-size:15px;
+  letter-spacing:2px;
+  box-shadow:0 8px 30px #8959e950;
+}
+
+.secondary-btn {
+  background:#ffffff10;
+  color:white;
+  border:1px solid #ffffff20;
+  border-radius:12px;
+  padding:12px 17px;
+}
+
+.menu-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-top:17px;
+}
+
+.menu-card {
+  background:#ffffff0b;
+  border:1px solid #ffffff12;
+  border-radius:13px;
+  padding:13px 5px;
+  text-align:center;
+  color:white;
+  font-size:11px;
+}
+
+.menu-card b {display:block;font-size:21px;margin-bottom:7px}
+
+.screen {display:none}
+.screen.active {display:block}
+
+/* GAME */
+
+.game-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:5px 0 14px;
+}
+
+.game-stat {text-align:center}
+.game-stat small {
+  display:block;
+  color:#9a97b2;
+  font-size:10px;
+  letter-spacing:1px;
+}
+.game-stat strong {font-size:23px}
+
+#gameArea {
+  width:100%;
+  height:min(68vh,650px);
+  min-height:380px;
+  background:#e9e9f1;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  position:relative;
+  overflow:hidden;
+  border:3px solid #77758d;
+  border-radius:13px;
+  touch-action:none;
+}
+
+.lane {
+  position:relative;
+  border-right:1px solid #b8b8c7;
+  height:100%;
+  overflow:hidden;
+}
+
+.lane:last-child {border:0}
+
+.tile {
+  position:absolute;
+  left:3px;
+  right:3px;
+  height:115px;
+  top:-120px;
+  background:linear-gradient(145deg,#242433,#05050c);
+  border:2px solid #454557;
+  border-radius:9px;
+  box-shadow:0 5px 14px #0005;
+  touch-action:none;
+}
+
+.tile.gold {
+  background:linear-gradient(145deg,#ffd966,#bb7613);
+  border-color:#fff0a0;
+}
+
+.tile.long {
+  background:linear-gradient(145deg,#8e62ed,#37216d);
+  border-color:#c7a9ff;
+}
+
+.tile.active-hold {filter:brightness(1.8)}
+
+.tile-label {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:17px;
+  font-weight:900;
+  color:#fff;
+  pointer-events:none;
+}
+
+#hitLine {
+  position:absolute;
+  bottom:3px;
+  left:0;
+  right:0;
+  height:4px;
+  background:#a78bfa;
+  box-shadow:0 0 15px #a78bfa;
+  pointer-events:none;
+}
+
+.game-bottom {
+  text-align:center;
+  color:#aaa7bd;
+  font-size:12px;
+  margin-top:13px;
+}
+
+#combo {
+  color:var(--accent);
+  font-family:Orbitron,sans-serif;
+  font-size:16px;
+}
+
+.overlay {
+  display:none;
+  position:absolute;
+  inset:0;
+  z-index:10;
+  background:#080812eF;
+  backdrop-filter:blur(10px);
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:25px;
+  text-align:center;
+}
+
+.overlay.show {display:flex}
+
+.overlay h2 {
+  font-family:Orbitron,sans-serif;
+  font-size:29px;
+  margin-bottom:12px;
+}
+
+.overlay p {color:#aaa7bd;margin:7px 0}
+
+.overlay button {max-width:300px}
+
+/* OTHER SCREENS */
+
+.page-title {
+  font-family:Orbitron,sans-serif;
+  font-size:25px;
+  margin:30px 0 22px;
+}
+
+.setting {
+  background:#ffffff0c;
+  border:1px solid #ffffff12;
+  padding:17px;
+  border-radius:14px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.setting small {color:#aaa7bd;display:block;margin-top:5px}
+
+input[type=checkbox] {
+  width:22px;
+  height:22px;
+  accent-color:#a78bfa;
+}
+
+.theme-list {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.theme {
+  padding:20px;
+  background:#ffffff10;
+  border:2px solid transparent;
+  border-radius:14px;
+  color:white;
+}
+
+.theme.selected {border-color:var(--accent)}
+
+.result-score {
+  font-family:Orbitron,sans-serif;
+  font-size:53px;
+  color:var(--accent);
+  margin:20px 0;
+}
+
+.result-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  width:100%;
+  margin:20px 0;
+}
+
+.result-box {
+  background:#ffffff0d;
+  padding:17px;
+  border-radius:13px;
+}
+
+.result-box small {color:#aaa7bd}
+.result-box strong {display:block;font-size:23px;margin-top:6px}
+
+@media(max-height:650px) {
+  .hero {margin:15px 0}
+  .piano-art {margin:15px auto;height:65px}
+  .piano-art div {height:60px}
+  .piano-art div:nth-child(2),
+  .piano-art div:nth-child(4),
+  .piano-art div:nth-child(5) {height:48px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- HOME -->
+
+<section id="home" class="screen active">
+
+  <div class="topbar">
+    <div class="logo">PIANO <span>LEGENDS</span></div>
+    <button class="icon-btn" onclick="showScreen('settings')">⚙</button>
+  </div>
+
+  <div class="hero">
+    <h1>FEEL THE<br><span>MUSIC</span></h1>
+    <p>YOUR RHYTHM. YOUR WORLD.</p>
+  </div>
+
+  <div class="piano-art">
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div>
+  </div>
+
+  <div class="section-title">SELECT GAME MODE</div>
+
+  <div class="modes">
+    <button class="mode selected" data-mode="classic" onclick="selectMode(this)">
+      <div class="emoji">🎹</div>
+      <h3>Classic</h3>
+      <p>Don't miss a tile.</p>
+    </button>
+
+    <button class="mode" data-mode="arcade" onclick="selectMode(this)">
+      <div class="emoji">⚡</div>
+      <h3>Arcade</h3>
+      <p>Score in 30 seconds.</p>
+    </button>
+
+    <button class="mode" data-mode="zen" onclick="selectMode(this)">
+      <div class="emoji">🌙</div>
+      <h3>Zen</h3>
+      <p>Relax and play for 60 seconds.</p>
+    </button>
+
+    <button class="mode" data-mode="rush" onclick="selectMode(this)">
+      <div class="emoji">🔥</div>
+      <h3>Rush</h3>
+      <p>Survive increasing speed.</p>
+    </button>
+  </div>
+
+  <button class="main-btn" onclick="startGame()">▶ START PLAYING</button>
+
+  <div class="menu-grid">
+    <button class="menu-card" onclick="showScreen('themes')">
+      <b>🎨</b>Themes
+    </button>
+    <button class="menu-card" onclick="showScreen('stats')">
+      <b>🏆</b>Records
+    </button>
+    <button class="menu-card" onclick="showScreen('settings')">
+      <b>⚙</b>Settings
+    </button>
+  </div>
+
+</section>
+
+<!-- GAME -->
+
+<section id="gameScreen" class="screen">
+
+  <div class="game-header">
+    <button class="icon-btn" onclick="pauseGame()">Ⅱ</button>
+
+    <div class="game-stat">
+      <small>SCORE</small>
+      <strong id="score">0</strong>
+    </div>
+
+    <div class="game-stat">
+      <small>TIME</small>
+      <strong id="time">--</strong>
+    </div>
+
+    <div class="game-stat">
+      <small>BEST</small>
+      <strong id="best">0</strong>
+    </div>
+  </div>
+
+  <div id="gameArea">
+    <div class="lane"></div>
+    <div class="lane"></div>
+    <div class="lane"></div>
+    <div class="lane"></div>
+    <div id="hitLine"></div>
+
+    <div id="pauseOverlay" class="overlay">
+      <h2>PAUSED</h2>
+      <p>Take your time.</p>
+      <button class="main-btn" onclick="resumeGame()">▶ RESUME</button>
+      <button class="secondary-btn" onclick="goHome()">MAIN MENU</button>
+    </div>
+
+    <div id="countOverlay" class="overlay">
+      <h2 id="countText">3</h2>
+      <p>GET READY!</p>
+    </div>
+  </div>
+
+  <div class="game-bottom">
+    <div id="combo">COMBO × 0</div>
+    <p id="gameHint">Tap every black tile!</p>
+  </div>
+
+</section>
+
+<!-- RESULTS -->
+
+<section id="results" class="screen">
+  <div class="page-title">GAME COMPLETE</div>
+  <div style="text-align:center">
+    <div style="font-size:48px">🏆</div>
+    <p style="color:#aaa">YOUR FINAL SCORE</p>
+    <div class="result-score" id="finalScore">0</div>
+  </div>
+
+  <div class="result-grid">
+    <div class="result-box">
+      <small>ACCURACY</small>
+      <strong id="accuracy">100%</strong>
+    </div>
+    <div class="result-box">
+      <small>BEST COMBO</small>
+      <strong id="finalCombo">0</strong>
+    </div>
+    <div class="result-box">
+      <small>PERFECT HITS</small>
+      <strong id="perfect">0</strong>
+    </div>
+    <div class="result-box">
+      <small>BEST SCORE</small>
+      <strong id="finalBest">0</strong>
+    </div>
+  </div>
+
+  <button class="main-btn" onclick="startGame()">↻ PLAY AGAIN</button>
+  <button class="secondary-btn" style="width:100%;margin-top:12px" onclick="goHome()">MAIN MENU</button>
+</section>
+
+<!-- THEMES -->
+
+<section id="themes" class="screen">
+  <button class="icon-btn" onclick="showScreen('home')">←</button>
+  <div class="page-title">GAME THEMES</div>
+
+  <div class="theme-list">
+    <button class="theme selected" data-color="#a78bfa" onclick="changeTheme(this,'#a78bfa')">
+      💜<br><br>Royal Purple
+    </button>
+    <button class="theme" data-color="#38bdf8" onclick="changeTheme(this,'#38bdf8')">
+      💙<br><br>Ocean Blue
+    </button>
+    <button class="theme" data-color="#34d399" onclick="changeTheme(this,'#34d399')">
+      💚<br><br>Emerald
+    </button>
+    <button class="theme" data-color="#fb7185" onclick="changeTheme(this,'#fb7185')">
+      ❤️<br><br>Rose
+    </button>
+    <button class="theme" data-color="#fbbf24" onclick="changeTheme(this,'#fbbf24')">
+      💛<br><br>Golden
+    </button>
+    <button class="theme" data-color="#f472b6" onclick="changeTheme(this,'#f472b6')">
+      🌸<br><br>Pink
+    </button>
+  </div>
+
+  <button class="main-btn" onclick="showScreen('home')">DONE</button>
+</section>
+
+<!-- SETTINGS -->
+
+<section id="settings" class="screen">
+  <button class="icon-btn" onclick="showScreen('home')">←</button>
+  <div class="page-title">SETTINGS</div>
+
+  <div class="setting">
+    <div>Sound effects<small>Enable piano notes</small></div>
+    <input id="soundSetting" type="checkbox" checked>
+  </div>
+
+  <div class="setting">
+    <div>Vibration<small>Mobile vibration feedback</small></div>
+    <input id="vibrationSetting" type="checkbox" checked>
+  </div>
+
+  <div class="setting">
+    <div>Show tile labels<small>Show long tile instructions</small></div>
+    <input id="labelSetting" type="checkbox" checked>
+  </div>
+
+  <div class="setting">
+    <div>Difficulty<small>Game speed</small></div>
+    <select id="difficulty" style="background:#27243d;color:white;padding:9px;border-radius:8px;border:0">
+      <option value="easy">Easy</option>
+      <option value="normal" selected>Normal</option>
+      <option value="hard">Hard</option>
+    </select>
+  </div>
+
+  <button class="main-btn" onclick="saveSettings()">SAVE SETTINGS</button>
+</section>
+
+<!-- STATS -->
+
+<section id="stats" class="screen">
+  <button class="icon-btn" onclick="showScreen('home')">←</button>
+  <div class="page-title">YOUR RECORDS</div>
+
+  <div class="result-grid">
+    <div class="result-box"><small>ALL-TIME BEST</small><strong id="recordBest">0</strong></div>
+    <div class="result-box"><small>TOTAL GAMES</small><strong id="gamesPlayed">0</strong></div>
+    <div class="result-box"><small>TOTAL TILES</small><strong id="totalTiles">0</strong></div>
+    <div class="result-box"><small>BEST COMBO</small><strong id="recordCombo">0</strong></div>
+  </div>
+
+  <button class="secondary-btn" style="width:100%" onclick="resetRecords()">RESET RECORDS</button>
+</section>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let mode = "classic";
+let running = false;
+let paused = false;
+let score = 0;
+let combo = 0;
+let maxCombo = 0;
+let perfectHits = 0;
+let totalHits = 0;
+let missed = 0;
+let speed = 260;
+let spawnTimer = 0;
+let lastTime = 0;
+let gameTime = 0;
+let duration = 0;
+let tiles = [];
+let lanes = [...document.querySelectorAll(".lane")];
+let animationId = null;
+let audioContext = null;
+let settings = {
+  sound:true,
+  vibration:true,
+  labels:true,
+  difficulty:"normal"
+};
+
+let records = JSON.parse(localStorage.getItem("pianoRecords") || "{}");
+
+function saveRecords() {
+  localStorage.setItem("pianoRecords",JSON.stringify(records));
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  $(id).classList.add("active");
+
+  if(id === "stats") updateStats();
+}
+
+function selectMode(button) {
+  document.querySelectorAll(".mode").forEach(m=>m.classList.remove("selected"));
+  button.classList.add("selected");
+  mode = button.dataset.mode;
+}
+
+function changeTheme(button,color) {
+  document.querySelectorAll(".theme").forEach(t=>t.classList.remove("selected"));
+  button.classList.add("selected");
+  document.documentElement.style.setProperty("--accent",color);
+  localStorage.setItem("pianoTheme",color);
+}
+
+function saveSettings() {
+  settings.sound = $("soundSetting").checked;
+  settings.vibration = $("vibrationSetting").checked;
+  settings.labels = $("labelSetting").checked;
+  settings.difficulty = $("difficulty").value;
+
+  localStorage.setItem("pianoSettings",JSON.stringify(settings));
+  alert("Settings saved!");
+  showScreen("home");
+}
+
+function loadSettings() {
+  try {
+    settings = {...settings,...JSON.parse(localStorage.getItem("pianoSettings") || "{}")};
+  } catch(e) {}
+
+  $("soundSetting").checked=settings.sound;
+  $("vibrationSetting").checked=settings.vibration;
+  $("labelSetting").checked=settings.labels;
+  $("difficulty").value=settings.difficulty;
+
+  const color=localStorage.getItem("pianoTheme");
+  if(color) {
+    document.documentElement.style.setProperty("--accent",color);
+    document.querySelectorAll(".theme").forEach(t=>{
+      t.classList.toggle("selected",t.dataset.color===color);
+    });
+  }
+}
+
+function initAudio() {
+  if(!audioContext) {
+    const AC=window.AudioContext || window.webkitAudioContext;
+    if(AC) audioContext=new AC();
+  }
+  if(audioContext?.state==="suspended") audioContext.resume();
+}
+
+function playNote(lane) {
+  if(!settings.sound) return;
+  initAudio();
+  if(!audioContext) return;
+
+  const frequencies=[261.63,293.66,329.63,349.23];
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  oscillator.type="sine";
+  oscillator.frequency.value=frequencies[lane];
+
+  gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.16,audioContext.currentTime+0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+0.35);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime+0.36);
+}
+
+function vibrate() {
+  if(settings.vibration && navigator.vibrate) navigator.vibrate(20);
+}
+
+function clearTiles() {
+  tiles.forEach(t=>t.element.remove());
+  tiles=[];
+}
+
+function startGame() {
+  cancelAnimationFrame(animationId);
+  clearTiles();
+
+  score=0;
+  combo=0;
+  maxCombo=0;
+  perfectHits=0;
+  totalHits=0;
+  missed=0;
+  gameTime=0;
+  spawnTimer=0;
+  lastTime=0;
+  paused=false;
+  running=true;
+
+  speed=settings.difficulty==="easy"?210:
+        settings.difficulty==="hard"?350:270;
+
+  duration=mode==="arcade"?30:mode==="zen"?60:0;
+
+  $("score").textContent="0";
+  $("best").textContent=records.best||0;
+  $("combo").textContent="COMBO × 0";
+  $("time").textContent=duration||"∞";
+  $("gameHint").textContent="Tap the tiles at the bottom!";
+
+  showScreen("gameScreen");
+
+  $("countOverlay").classList.add("show");
+  let count=3;
+  $("countText").textContent=count;
+
+  const countdown=setInterval(()=>{
+    count--;
+    if(count>0) {
+      $("countText").textContent=count;
+    } else {
+      clearInterval(countdown);
+      $("countOverlay").classList.remove("show");
+      if(running) requestAnimationFrame(update);
+    }
+  },650);
+}
+
+function spawnTile() {
+  const lane=Math.floor(Math.random()*4);
+  const element=document.createElement("div");
+
+  let type="normal";
+  let chance=Math.random();
+
+  if(chance<0.12) type="gold";
+  else if(chance<0.25) type="long";
+
+  element.className="tile "+(type==="gold"?"gold":type==="long"?"long":"");
+
+  if(type==="long" && settings.labels) {
+    element.innerHTML='<span class="tile-label">HOLD</span>';
+  }
+
+  if(type==="gold" && settings.labels) {
+    element.innerHTML='<span class="tile-label">★</span>';
+  }
+
+  lanes[lane].appendChild(element);
+
+  let tile={
+    element,lane,y:-125,type,
+    holding:false,
+    holdProgress:0,
+    done:false
+  };
+
+  element.addEventListener("pointerdown",e=>{
+    e.preventDefault();
+    hitTile(tile);
+  });
+
+  tiles.push(tile);
+}
+
+function hitTile(tile) {
+  if(!running || paused || tile.done) return;
+
+  if(tile.type==="long") {
+    if(!tile.holding) {
+      tile.holding=true;
+      tile.element.classList.add("active-hold");
+      tile.element.setPointerCapture?.(event.pointerId);
+      return;
+    }
+  } else {
+    completeTile(tile);
+  }
+}
+
+function completeTile(tile) {
+  if(tile.done) return;
+  tile.done=true;
+  totalHits++;
+
+  combo++;
+  maxCombo=Math.max(maxCombo,combo);
+
+  let points=tile.type==="gold"?5:tile.type==="long"?3:1;
+  score+=points;
+  if(combo%10===0) score+=5;
+
+  perfectHits++;
+  $("score").textContent=score;
+  $("combo").textContent="COMBO × "+combo;
+
+  tile.element.remove();
+  tiles=tiles.filter(t=>t!==tile);
+
+  playNote(tile.lane);
+  vibrate();
+}
+
+function failTile(tile) {
+  if(tile.done) return;
+  tile.done=true;
+  missed++;
+  combo=0;
+  $("combo").textContent="COMBO × 0";
+
+  tile.element.remove();
+  tiles=tiles.filter(t=>t!==tile);
+
+  if(mode==="classic" || mode==="rush") {
+    endGame();
+  }
+}
+
+function update(time) {
+  if(!running || paused) return;
+
+  if(!lastTime) lastTime=time;
+  const delta=Math.min((time-lastTime)/1000,0.05);
+  lastTime=time;
+  gameTime+=delta;
+  spawnTimer+=delta;
+
+  if(duration) {
+    $("time").textContent=Math.max(0,Math.ceil(duration-gameTime));
+    if(gameTime>=duration) {
+      endGame();
+      return;
+    }
+  }
+
+  let spawnRate=mode==="rush"?0.60:
+                mode==="arcade"?0.68:
+                mode==="zen"?0.85:0.80;
+
+  spawnRate=Math.max(0.32,spawnRate-score*0.0008);
+
+  if(spawnTimer>=spawnRate) {
+    spawnTile();
+    spawnTimer=0;
+  }
+
+  let multiplier=mode==="rush"?1+gameTime*0.035:1+score*0.002;
+  let currentSpeed=speed*multiplier;
+
+  for(const tile of [...tiles]) {
+    tile.y+=currentSpeed*delta;
+    tile.element.style.top=tile.y+"px";
+
+    if(tile.type==="long" && tile.holding) {
+      tile.holdProgress+=delta;
+
+      if(tile.holdProgress>=0.45) {
+        completeTile(tile);
+        continue;
+      }
+    }
+
+    if(tile.y> $("gameArea").clientHeight-115) {
+      if(!tile.done) {
+        failTile(tile);
+        if(!running) return;
+      }
+    }
+  }
+
+  animationId=requestAnimationFrame(update);
+}
+
+function pauseGame() {
+  if(!running) return;
+  paused=true;
+  $("pauseOverlay").classList.add("show");
+  cancelAnimationFrame(animationId);
+}
+
+function resumeGame() {
+  $("pauseOverlay").classList.remove("show");
+  paused=false;
+  lastTime=0;
+  requestAnimationFrame(update);
+}
+
+function endGame() {
+  if(!running) return;
+  running=false;
+  cancelAnimationFrame(animationId);
+
+  clearTiles();
+
+  records.best=Math.max(records.best||0,score);
+  records.games=(records.games||0)+1;
+  records.tiles=(records.tiles||0)+totalHits;
+  records.combo=Math.max(records.combo||0,maxCombo);
+  saveRecords();
+
+  $("finalScore").textContent=score;
+  $("accuracy").textContent=
+    Math.round(totalHits/(totalHits+missed||1)*100)+"%";
+  $("finalCombo").textContent=maxCombo;
+  $("perfect").textContent=perfectHits;
+  $("finalBest").textContent=records.best;
+
+  showScreen("results");
+}
+
+function goHome() {
+  running=false;
+  paused=false;
+  cancelAnimationFrame(animationId);
+  clearTiles();
+  $("pauseOverlay").classList.remove("show");
+  showScreen("home");
+}
+
+function updateStats() {
+  $("recordBest").textContent=records.best||0;
+  $("gamesPlayed").textContent=records.games||0;
+  $("totalTiles").textContent=records.tiles||0;
+  $("recordCombo").textContent=records.combo||0;
+}
+
+function resetRecords() {
+  if(confirm("Reset all game records?")) {
+    records={};
+    saveRecords();
+    updateStats();
+  }
+}
+
+// Keyboard support
+document.addEventListener("keydown",e=>{
+  if(!running || paused) return;
+
+  const keys=["d","f","j","k"];
+  const index=keys.indexOf(e.key.toLowerCase());
+
+  if(index!==-1) {
+    const candidates=tiles
+      .filter(t=>t.lane===index && !t.done)
+      .sort((a,b)=>b.y-a.y);
+
+    if(candidates[0]) hitTile(candidates[0]);
+  }
+});
+
+// Prevent unwanted scrolling during gameplay
+$("gameArea").addEventListener("touchmove",e=>{
+  e.preventDefault();
+},{passive:false});
+
+loadSettings();
+</script>
+
+</body>
+</html>
